@@ -1,0 +1,12 @@
+# Local tooling output
+.wrangler/
+node_modules/
+dist/
+coverage/
+*.log
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.DS_Store

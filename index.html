@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1422">
+  <meta name="description" content="AUTONOVA — IT Engineering Automation. Move software from discovery to delivery with governed agent workflows.">
+  <title>AUTONOVA — IT Engineering Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#command" aria-label="AUTONOVA home">
+        <span class="brand-mark"><i></i><i></i><i></i><b></b></span>
+        <span><strong>AUTONOVA</strong><small>IT ENGINEERING AUTOMATION</small></span>
+      </a>
+      <div class="workspace-switcher">
+        <div class="workspace-icon">PF</div>
+        <div class="workspace-meta"><small>WORKSPACE</small><strong id="workspaceName">PeopleFlow</strong></div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="command"><span class="nav-ico">◫</span>Command centre</button>
+        <button class="nav-item" data-view="discovery"><span class="nav-ico">⌕</span>Discovery <span class="nav-state complete">✓</span></button>
+        <button class="nav-item" data-view="backlog"><span class="nav-ico">▤</span>Backlog & sprints <span class="nav-count" id="storyCount">6</span></button>
+        <button class="nav-item" data-view="architecture"><span class="nav-ico">⌘</span>Architecture</button>
+        <button class="nav-item" data-view="agents"><span class="nav-ico">✣</span>Agent studio <span class="nav-state live">●</span></button>
+        <button class="nav-item" data-view="quality"><span class="nav-ico">◈</span>Quality & security</button>
+        <button class="nav-item" data-view="release"><span class="nav-ico">⇧</span>Release & delivery</button>
+      </nav>
+      <div class="nav-label secondary-label">GOVERNANCE</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="settings"><span class="nav-ico">⚙</span>Integrations & settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mode-card"><div class="mode-head"><span class="status-dot"></span>CONTROL PLANE ACTIVE</div><p>Human approvals are required at architecture and release gates.</p><span class="mode-pill">GUARDED EXECUTION</span></div>
+        <div class="user-row"><div class="avatar">SR</div><div><strong>Workspace owner</strong><small>Local prototype</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspaces</span><b>/</b><strong id="crumbView">Command centre</strong></div>
+        <div class="top-actions">
+          <span class="env-label"><span class="status-dot"></span>DEMO ENVIRONMENT</span>
+          <label class="mode-select-label" for="processMode">PROCESS</label>
+          <select id="processMode" class="mode-select"><option value="agile">Agile + SDLC gates</option><option value="sdlc">Enterprise SDLC</option></select>
+          <button class="icon-button" data-action="export-workspace" title="Export workspace">⇩</button>
+          <div class="top-avatar">SR</div>
+        </div>
+      </header>
+      <div class="content-wrap">
+        <div id="appContent" aria-live="polite"></div>
+        <footer class="app-footer"><span>© 2026 AUTONOVA</span><span>GUARDED AGENTIC ENGINEERING <i></i> HUMAN-LED DELIVERY</span><span id="saveStatus">Saved locally</span></footer>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="modal" class="modal"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><div id="modalBody"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

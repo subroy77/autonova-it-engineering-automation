@@ -8,39 +8,113 @@ AUTONOVA is a lightweight, interactive prototype for an AI-assisted software eng
 **Repository:** `subroy77/autonova-it-engineering-automation`  
 **Primary demo scenario:** PeopleFlow Leave Hub
 
-See the complete product documentation and setup instructions in this README and the `docs/` directory. Open `index.html` in a modern browser to run the prototype locally. No build step or external API key is required.
+## What this prototype demonstrates
 
-## Prototype scope
+- **Discovery:** capture the business problem, target users, outcomes and constraints; generate a structured local discovery baseline.
+- **Agile planning:** manage epics and user stories across Backlog, Ready, In progress, Review and Done; create stories and inspect acceptance criteria.
+- **Architecture governance:** record an architecture decision, risks and proposed stack; require a human approval action.
+- **Agent orchestration concept:** run a deterministic local workflow through analyst, architect, implementation, review, QA and security roles; view the execution trace and export an engineering packet.
+- **Quality & security:** execute browser-side checks for leave-request validation, artifact presence, authentication contract and common credential patterns.
+- **Release & delivery:** check release gates, record human approval, mark a demo hand-off complete and export a release manifest.
+- **Persistence:** save workspace state in browser `localStorage` and export a full JSON backup.
+- **Process modes:** switch between Agile + SDLC gates and Enterprise SDLC views.
 
-- Discovery baseline and editable business problem.
-- Agile backlog and sprint lifecycle.
-- Architecture decision and human approval gate.
-- Deterministic local specialist workflow (not live LLM agents).
-- Browser-side quality/security checks.
-- Release checklist, human approval and local demo hand-off record.
-- Local browser persistence and JSON exports.
+The seeded demonstration scenario is **PeopleFlow Leave Hub**, an employee leave-management application. Use the Discovery page to change the idea and baseline. The prototype is usable without Node.js, Python, a database or API keys.
 
-## Capability boundary
+## Important capability boundary
 
-This is a front-end prototype, not a production autonomous coding platform. No model APIs, source-control connector, code runner, production CI runner, authentication service, multi-tenant backend or production deployment is connected to the interactive application. See `docs/security-and-delivery.md` before using it with real project or customer information.
+This is a **front-end prototype**, not a production autonomous coding platform. Specifically:
+
+- Agent roles are represented by deterministic browser-side workflow logic. No OpenAI, Anthropic or Gemini model is called.
+- The generated engineering packet is an illustrative hand-off (TypeScript domain example, OpenAPI sketch, test outline, ADR and release notes). It is not a complete application implementation.
+- The verification checks execute in the browser against the prototype's own local validation function and packet artifacts. They do not test a deployed application or production source repository.
+- GitHub, GitHub Actions, MCP servers, shells, build runners, secrets stores, identity providers and Cloudflare are not connected to the interactive app. GitHub Actions workflows in this repository validate the prototype and provide an optional manual Cloudflare deployment path.
+- “Mark demo delivery complete” records a local demo event only. It does not merge code, publish a release or deploy to production.
+- Workspace information is stored in the current browser profile. There is no authentication, server-side persistence, tenant isolation or multi-user collaboration.
+
+These boundaries are explicit by design. Real agent execution must be introduced behind a server-side orchestration service, secure tool permissions, isolated workspaces and human-controlled approvals.
 
 ## Run locally
 
-Open `index.html` in a modern browser, or run `python3 -m http.server 8080` from the repository root and browse to `http://localhost:8080`.
+No build step is required. Open `index.html` in a modern browser.
 
-## Validate
+For a local static server, from this directory run:
 
-Requires Node.js 20 or later; no npm dependencies are needed:
+```bash
+python3 -m http.server 8080
+```
+
+Then open `http://localhost:8080`.
+
+## Validate the source
+
+Requires Node.js 20 or later; there are no npm dependencies.
 
 ```bash
 node --check app.js
 node tests/verify.mjs
 ```
 
-## Deployment
+The GitHub Actions validation workflow runs these same checks on pushes to `main` and pull requests targeting `main`.
 
-The repository includes a Wrangler configuration for Cloudflare Workers static assets and a manual-only GitHub Actions deployment workflow. Configure `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as protected GitHub environment secrets before using the deployment workflow. Never store credentials in source files.
+## Deploy as Cloudflare Workers static assets
 
-## Product naming
+This repository includes `wrangler.jsonc` with the static asset directory set to the project root and the Worker name set to `autonova-it-engineering-automation`.
 
-AUTONOVA is the selected product identity for this prototype. Formal trademark, company-name and domain clearance remain separate pre-launch tasks.
+1. Connect `subroy77/autonova-it-engineering-automation` to a Cloudflare Worker.
+2. Use a blank build command and `npx wrangler deploy` as the deploy command; keep the project root at the repository root.
+3. For local CLI deployment, authenticate Wrangler and run:
+
+   ```bash
+   npx wrangler deploy --config wrangler.jsonc
+   ```
+
+The included `deploy-cloudflare.yml` is manual-only. To use it, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions environment secrets in a protected `production` environment. Do not put credentials in source files.
+
+## Suggested target architecture for the next increment
+
+```text
+Web workspace
+   |
+API / BFF  ---- OIDC identity + RBAC
+   |
+Workflow orchestrator (LangGraph or equivalent)
+   |-- shared, typed workflow state and checkpoints
+   |-- specialist agent nodes with bounded tool permissions
+   |-- human approval / interrupt gates
+   |
+Tool gateway
+   |-- GitHub: branch, commit, PR, checks, review state
+   |-- isolated code workspace / container runner
+   |-- test, SAST, dependency and secret scanning
+   |-- artifact store / release manifest
+   |
+CI/CD provider ---- protected environment ---- approved deployment
+```
+
+A real implementation should use a server-side workflow engine with durable state and checkpoints, and use CI/CD for actual builds and deployments. A model must never receive an unrestricted shell, production credential or protected-branch write permission. See `docs/architecture.md` and `docs/security-and-delivery.md`.
+
+## Folder structure
+
+```text
+AUTONOVA/
+├── index.html
+├── styles.css
+├── app.js
+├── wrangler.jsonc
+├── README.md
+├── docs/
+│   ├── architecture.md
+│   ├── product-discovery.md
+│   ├── roadmap.md
+│   └── security-and-delivery.md
+├── tests/
+│   └── verify.mjs
+└── .github/workflows/
+    ├── validate.yml
+    └── deploy-cloudflare.yml
+```
+
+## Product naming and repository visibility
+
+AUTONOVA is the product identity selected for this prototype. This does not constitute trademark, company-name or domain clearance; complete formal clearance before commercial launch. Repository visibility is controlled separately in GitHub Settings. Confirm that the repository has the intended visibility before adding confidential code, customer data or secrets.

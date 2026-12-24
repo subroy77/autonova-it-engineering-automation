@@ -12,6 +12,13 @@ for(const view of ['command','discovery','backlog','architecture','agents','qual
 assert.match(html,/AUTONOVA — IT Engineering Automation/);
 assert.match(js,/autonova\.workspace\.v1/);
 assert.match(js,/validateLeaveRequest/);
+assert.match(js,/documentIntake/);
+assert.match(js,/extractSourceText/);
+assert.match(js,/analyseDocuments/);
+assert.match(js,/createDocumentStories/);
+assert.match(js,/autonova-mammoth-parser/);
+assert.match(js,/pdfjs-dist@6\.5\.438/);
+assert.match(js,/Files are read in your browser/);
 assert.match(css,/@media\(max-width:780px\)/);
 assert.match(readme,/front-end prototype/i);
 assert.match(readme,/subroy77\/autonova-it-engineering-automation/);

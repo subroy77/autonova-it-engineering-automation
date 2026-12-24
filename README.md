@@ -21,6 +21,12 @@ AUTONOVA is a lightweight, interactive prototype for an AI-assisted software eng
 
 The seeded demonstration scenario is **PeopleFlow Leave Hub**, an employee leave-management application. Use the Discovery page to change the idea and baseline. The prototype is usable without Node.js, Python, a database or API keys.
 
+## Discovery document intake
+
+The Discovery workspace can import up to 8 documents (10 MB each) in PDF, DOCX, TXT, Markdown, CSV and JSON formats. PDF and DOCX text extraction runs in the browser using pinned PDF.js and Mammoth parser libraries; the selected document contents are not uploaded to an AUTONOVA server or sent to a model provider. An internet connection is needed the first time the PDF/DOCX parser libraries are loaded.
+
+After extraction, choose **Analyze documents** to identify candidate requirement statements, possible user groups, goals, constraints, decisions and follow-up actions. Review the results, then explicitly apply the draft signals to the Discovery brief or create draft backlog stories. The extraction is deterministic, rule-based and may miss context or misclassify transcript statements; it is not an AI-generated or stakeholder-approved requirements specification. Source text is retained in browser local storage on that device. Avoid using sensitive or regulated data in this demonstration prototype.
+
 ## Important capability boundary
 
 This is a **front-end prototype**, not a production autonomous coding platform. Specifically:
